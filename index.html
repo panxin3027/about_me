@@ -29,10 +29,6 @@
                             light: '#ACD6FF',
                         },
                     },
-                    boxShadow: {
-                        soft: '0 10px 30px -10px rgba(0, 0, 0, 0.08)',
-                        card: '0 8px 24px -6px rgba(151, 203, 255, 0.22)',
-                    },
                 },
             },
         };
@@ -326,6 +322,102 @@
             border-color: rgba(147, 197, 253, 0.65);
         }
 
+        /* 經歷時間軸（弱化線條與節點） */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.45rem;
+            top: 0.6rem;
+            bottom: 0.6rem;
+            width: 1.5px;
+            border-radius: 9999px;
+            background: linear-gradient(to bottom,
+                    rgba(37, 99, 235, 0.42),
+                    rgba(147, 197, 253, 0.22));
+        }
+
+        .dark .timeline::before {
+            background: linear-gradient(to bottom,
+                    rgba(96, 165, 250, 0.45),
+                    rgba(59, 130, 246, 0.15));
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.86rem;
+            top: 0.6rem;
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            background: #2563EB;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .dark .timeline-item::before {
+            background: #60A5FA;
+            border-color: #0f172a;
+        }
+
+        .timeline-item:first-child::before {
+            background: #ea580c;
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.16);
+        }
+
+        /* 放大且不裁切的照片區 */
+        .photo-slot {
+            width: 100%;
+            min-height: 14rem;
+            max-height: 27rem;
+            border-radius: 1.25rem;
+            border: 1px dashed rgba(59, 130, 246, 0.35);
+            background: rgba(255, 255, 255, 0.32);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #475569;
+            padding: 0.5rem;
+        }
+
+        .dark .photo-slot {
+            border-color: rgba(147, 197, 253, 0.25);
+            background: rgba(15, 23, 42, 0.25);
+            color: #94a3b8;
+        }
+
+        .photo-slot.has-image {
+            border: none;
+            background: transparent;
+            padding: 0;
+        }
+
+        .photo-slot img {
+            width: 100%;
+            max-height: 27rem;
+            object-fit: contain;
+            border-radius: 1.25rem;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.25s ease;
+        }
+
+        .photo-slot img:hover {
+            transform: scale(1.015);
+        }
+
         .reveal-item {
             opacity: 0;
             transform: translateY(20px);
@@ -345,14 +437,22 @@
             animation: chipPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
+        /* 弱化框框感：只留極淡毛玻璃與滑鼠微光 */
         .tilt-card {
             position: relative;
             overflow: hidden;
             transform-style: preserve-3d;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            background: rgba(255, 255, 255, 0.38);
+            border: 1px solid rgba(147, 197, 253, 0.34);
+            backdrop-filter: blur(8px);
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
         }
 
-        /* 調淡後的暖橘對比光暈 */
+        .dark .tilt-card {
+            background: rgba(15, 23, 42, 0.36);
+            border: 1px solid rgba(147, 197, 253, 0.16);
+        }
+
         .tilt-card::before {
             content: '';
             position: absolute;
@@ -361,13 +461,13 @@
             opacity: 0;
             transition: opacity 0.25s ease;
             background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%),
-                    rgba(246, 178, 107, 0.22),
+                    rgba(246, 178, 107, 0.20),
                     transparent 72%);
         }
 
         .dark .tilt-card::before {
             background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%),
-                    rgba(246, 178, 107, 0.16),
+                    rgba(246, 178, 107, 0.14),
                     transparent 72%);
         }
 
@@ -503,10 +603,10 @@
 
     <!-- 頂部導覽列 -->
     <header
-        class="sticky top-0 z-40 backdrop-blur-md bg-white/75 dark:bg-zinc-900/75 border-b border-[#ACD6FF]/40 dark:border-zinc-800/80">
+        class="sticky top-0 z-40 backdrop-blur-md bg-white/70 dark:bg-zinc-900/70 border-b border-[#ACD6FF]/40 dark:border-zinc-800/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="#top"
-                class="flex items-center gap-2.5 font-bold text-lg tracking-tight shrink-0 text-zinc-900 dark:text-white">
+                class="flex items-center gap-2.5 font-bold text-lg sm:text-xl tracking-tight shrink-0 text-zinc-900 dark:text-white">
                 <span
                     class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#93C5FD] to-[#2563EB] text-white flex items-center justify-center shadow-sm transition-transform duration-300 hover:rotate-6">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -518,11 +618,13 @@
                 <span>自我介紹</span>
             </a>
 
-            <div class="flex items-center gap-2 sm:gap-5 text-sm text-slate-600 dark:text-slate-300">
+            <div class="flex items-center gap-3 sm:gap-6 text-sm sm:text-base text-slate-600 dark:text-slate-300">
                 <a href="#about"
                     class="hidden sm:inline hover:text-slate-950 dark:hover:text-white transition-colors">關於我</a>
+                <a href="#experience"
+                    class="hidden sm:inline hover:text-slate-950 dark:hover:text-white transition-colors">經歷</a>
                 <button id="themeToggleBtn" type="button" aria-label="切換深淺色主題"
-                    class="p-2 rounded-xl border border-[#ACD6FF]/60 dark:border-zinc-700 bg-white/85 dark:bg-zinc-800/80 text-zinc-700 dark:text-[#ACD6FF] hover:bg-[#ACD6FF]/20 dark:hover:bg-zinc-700 transition-colors cursor-pointer">
+                    class="p-2 rounded-xl border border-[#ACD6FF]/60 dark:border-zinc-700 bg-white/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-[#ACD6FF] hover:bg-[#ACD6FF]/20 dark:hover:bg-zinc-700 transition-colors cursor-pointer">
                     <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -554,8 +656,8 @@
             <div class="aura-ring w-72 h-72 sm:w-96 sm:h-96"></div>
             <div class="aura-ring w-52 h-52 sm:w-72 sm:h-72" style="animation-delay: -2.4s;"></div>
 
-            <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-                <h1 class="hero-enter text-4xl sm:text-6xl font-black tracking-tight leading-tight text-slate-900 dark:text-slate-100"
+            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+                <h1 class="hero-enter text-5xl sm:text-7xl font-black tracking-tight leading-tight text-slate-900 dark:text-slate-100"
                     style="animation-delay: 110ms;">
                     <span class="relative inline-block px-2">
                         <span class="relative z-10">潘侑欣</span>
@@ -566,47 +668,69 @@
                         </svg>
                     </span>
                 </h1>
-
-                <!-- <p class="hero-enter text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed"
-                    style="animation-delay: 210ms;">
-                    熱愛把抽象的想法轉化為直覺、有溫度的網頁與互動體驗。目前專注於前端開發、人機介面設計與跨領域協作，期待在老師的指導下持續把基礎打得更穩。
-                </p> -->
             </div>
         </section>
 
         <!-- 關於我 -->
-        <section id="about" class="pt-4 pb-12 sm:pt-8 sm:pb-20">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="about" class="pt-4 pb-10 sm:pt-8 sm:pb-14">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl mb-8 reveal-item">
                     <p
-                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-[#93C5FD] mb-2">
-                        <span class="w-2 h-2 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]"></span>
+                        class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-blue-700 dark:text-[#93C5FD] mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]"></span>
                         About Me
                     </p>
-                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">關於我</h2>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">關於我</h2>
                 </div>
 
                 <div class="flex flex-col gap-6">
-                    <div class="tilt-card reveal-item p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-zinc-900/75 backdrop-blur-sm border border-[#93C5FD]/80 dark:border-zinc-800 shadow-card space-y-4"
-                        style="--reveal-delay: 80ms;">
-                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white">說明</h3>
-                        <p class="text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl space-y-3" style="--reveal-delay: 80ms;">
+                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">說明</h3>
+                        <p class="text-base sm:text-lg text-zinc-700 dark:text-zinc-200 leading-relaxed">
                             其實只是個還在摸索的喜歡甚麼，可能對軟體會更感興趣，而會想加入這裡，一方面是想學更多關於程式的東西，另一方面也是覺得與其在家待著，把時間過得充實一點也不錯。
                         </p>
                     </div>
 
-                    <div class="tilt-card reveal-item p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-zinc-900/75 backdrop-blur-sm border border-[#93C5FD]/80 dark:border-zinc-800 shadow-card"
-                        style="--reveal-delay: 180ms;">
-                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-4">興趣與日常</h3>
-                        <div id="hobbiesContainer" class="flex flex-wrap gap-2.5"></div>
+                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 180ms;">
+                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">興趣與日常</h3>
+                        <div id="hobbiesContainer" class="flex flex-wrap gap-3"></div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 經歷 -->
+        <section id="experience" class="pt-4 pb-16 sm:pt-8 sm:pb-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-8 reveal-item">
+                    <p
+                        class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-blue-700 dark:text-[#93C5FD] mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]"></span>
+                        Experience
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">經歷</h2>
+                </div>
+
+                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 100ms;">
+                    <div id="timelineContainer" class="timeline space-y-12"></div>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- 圖片放大燈箱 -->
+    <div id="lightbox"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog"
+        aria-modal="true">
+        <button id="lightboxClose" type="button"
+            class="absolute top-5 right-5 px-4 py-2 rounded-xl bg-white/90 text-slate-900 text-sm font-bold hover:bg-white cursor-pointer">
+            關閉
+        </button>
+        <img id="lightboxImg" src="" alt="" class="max-h-[88vh] max-w-[92vw] object-contain rounded-2xl shadow-2xl" />
+    </div>
+
     <footer
-        class="relative z-10 border-t border-[#93C5FD]/60 dark:border-zinc-800 bg-white/45 dark:bg-zinc-900/40 backdrop-blur-sm py-8 text-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+        class="relative z-10 border-t border-[#93C5FD]/40 dark:border-zinc-800 bg-white/35 dark:bg-zinc-900/35 backdrop-blur-sm py-8 text-center text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <span>© <span id="yearSpan"></span> 潘侑欣. 保留所有權利。</span>
             <span>以 HTML、Tailwind CSS 與原生 JavaScript 打造</span>
@@ -619,6 +743,20 @@
     <script>
         const THEME_KEY = 'student_portfolio_theme';
         const HOBBIES = ['打羽球', '玩電腦遊戲', '看小說', '聽音樂'];
+        const EXPERIENCES = [
+            {
+                period: '高中時期',
+                title: '技能競賽',
+                desc: '在高職的時候曾參加過技能競賽，練習與除錯過程中累積了實作耐度、時間控管。',
+                photo: 'C:\\Users\\KHUser\\Downloads\\我的玩具\\其他\\images\\南部.jpg'
+            },
+            {
+                period: '競賽經歷',
+                title: '2026 ITSA 生成式 AI 應用網頁設計競賽',
+                desc: '參與生成式 AI 應用網頁設計競賽，練習將 AI 輔助工具融入介面規劃與前端互動實作，並在有限時間內完成作品呈現。',
+                photo: 'C:\\Users\\KHUser\\Downloads\\我的玩具\\其他\\images\\itsa.jpg'
+            }
+        ];
 
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -634,12 +772,81 @@
             const wrap = document.getElementById('hobbiesContainer');
             wrap.innerHTML = HOBBIES
                 .map((h, i) => `
-          <span class="hobby-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm bg-[#ACD6FF]/25 hover:bg-[#93C5FD]/45 dark:bg-[#2563EB]/20 dark:hover:bg-[#2563EB]/35 border border-[#60A5FA]/50 dark:border-[#60A5FA]/40 text-zinc-800 dark:text-zinc-100 transition-colors"
+          <span class="hobby-chip px-4 py-2 rounded-full text-sm sm:text-base bg-[#ACD6FF]/30 hover:bg-[#93C5FD]/50 dark:bg-[#2563EB]/25 dark:hover:bg-[#2563EB]/40 border border-[#60A5FA]/40 dark:border-[#60A5FA]/35 text-zinc-800 dark:text-zinc-100 transition-colors"
                 style="animation-delay: ${260 + i * 70}ms;">
             ${escapeHtml(h)}
           </span>
         `)
                 .join('');
+        }
+
+        function renderTimeline() {
+            const wrap = document.getElementById('timelineContainer');
+            if (!wrap) return;
+            wrap.innerHTML = EXPERIENCES
+                .map((item) => {
+                    const photoBlock = item.photo
+                        ? `<div class="photo-slot has-image">
+                             <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" data-lightbox-src="${escapeHtml(item.photo)}" />
+                           </div>`
+                        : `<div class="photo-slot">
+                             <svg class="w-6 h-6 opacity-75" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                             </svg>
+                             <span class="text-sm font-medium">${escapeHtml(item.photoCaption || '預留照片空間')}</span>
+                           </div>`;
+
+                    return `
+                      <div class="timeline-item grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+                        <div class="lg:col-span-5">
+                          <span class="inline-block text-sm font-bold tracking-wider text-blue-700 dark:text-[#93C5FD] bg-[#ACD6FF]/35 dark:bg-[#2563EB]/25 px-3 py-1 rounded-full mb-2">
+                            ${escapeHtml(item.period)}
+                          </span>
+                          <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">
+                            ${escapeHtml(item.title)}
+                          </h3>
+                          <p class="text-base sm:text-lg text-zinc-700 dark:text-zinc-200 leading-relaxed mt-2">
+                            ${escapeHtml(item.desc)}
+                          </p>
+                        </div>
+                        <div class="lg:col-span-7">
+                          ${photoBlock}
+                        </div>
+                      </div>
+                    `;
+                })
+                .join('');
+        }
+
+        function initLightbox() {
+            const modal = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            const closeBtn = document.getElementById('lightboxClose');
+            if (!modal || !img || !closeBtn) return;
+
+            document.addEventListener('click', (e) => {
+                const target = e.target.closest('[data-lightbox-src]');
+                if (target) {
+                    img.src = target.getAttribute('data-lightbox-src');
+                    img.alt = target.alt || '';
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            });
+
+            const hide = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                img.src = '';
+            };
+
+            closeBtn.addEventListener('click', hide);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) hide();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) hide();
+            });
         }
 
         function initScrollReveal() {
@@ -732,6 +939,8 @@
         document.getElementById('yearSpan').textContent = new Date().getFullYear();
         initTheme();
         renderHobbies();
+        renderTimeline();
+        initLightbox();
         initScrollReveal();
         initScrollEffects();
         initCardTilt();
