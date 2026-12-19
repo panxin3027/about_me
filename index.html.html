@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>關於我 | 潘侑欣</title>
+
+    <!-- Google Fonts: Noto Sans TC & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        skysoft: {
+                            DEFAULT: '#D2E9FF',
+                            light: '#ACD6FF',
+                        },
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px -10px rgba(0, 0, 0, 0.08)',
+                        card: '0 8px 24px -6px rgba(151, 203, 255, 0.22)',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            background: radial-gradient(ellipse at top center, #ffffff 0%, #eef6ff 42%, #D2E9FF 100%);
+            background-attachment: fixed;
+        }
+
+        .dark body {
+            background: radial-gradient(ellipse at top center, #1e293b 0%, #152232 52%, #0f172a 100%);
+            background-attachment: fixed;
+        }
+
+        @keyframes floatUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseRing {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(0.96);
+                opacity: 0.45;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.08);
+                opacity: 0.85;
+            }
+        }
+
+        @keyframes drawStroke {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes orbDrift {
+
+            0%,
+            100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate3d(16px, -18px, 0) scale(1.06);
+            }
+        }
+
+        @keyframes chipPop {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes railBob {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(14px);
+            }
+        }
+
+        @keyframes diamondSpin {
+
+            0%,
+            100% {
+                transform: rotate(45deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(135deg) scale(1.12);
+            }
+        }
+
+        .hero-enter {
+            opacity: 0;
+            animation: floatUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .aura-ring {
+            position: absolute;
+            left: 50%;
+            top: 52%;
+            border-radius: 9999px;
+            border: 1px solid rgba(59, 130, 246, 0.32);
+            animation: pulseRing 5.5s ease-in-out infinite;
+            pointer-events: none;
+            -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 72%);
+            mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 72%);
+        }
+
+        .stroke-draw {
+            stroke-dasharray: 280;
+            stroke-dashoffset: 280;
+            animation: drawStroke 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(56px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbDrift 11s ease-in-out infinite;
+        }
+
+        /* 左右兩側加深裝飾軌道 */
+        .side-rail {
+            position: fixed;
+            top: 5.25rem;
+            bottom: 2.5rem;
+            width: 5.5rem;
+            pointer-events: none;
+            z-index: 5;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            opacity: 0.92;
+        }
+
+        @media (min-width: 1280px) {
+            .side-rail {
+                display: flex;
+            }
+        }
+
+        .side-rail--left {
+            left: 0.75rem;
+        }
+
+        .side-rail--right {
+            right: 0.75rem;
+        }
+
+        .side-rail__track {
+            position: relative;
+            width: 2.5rem;
+            flex: 1;
+            margin: 0.65rem 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .side-rail__line {
+            width: 2px;
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(to bottom,
+                    rgba(29, 78, 216, 0.08) 0%,
+                    rgba(37, 99, 235, 0.72) 22%,
+                    rgba(30, 64, 175, 0.85) 55%,
+                    rgba(37, 99, 235, 0.65) 85%,
+                    rgba(29, 78, 216, 0.08) 100%);
+        }
+
+        .side-rail__line--sub {
+            position: absolute;
+            top: 12%;
+            bottom: 12%;
+            width: 1px;
+            background: repeating-linear-gradient(to bottom,
+                    rgba(30, 64, 175, 0.55) 0 6px,
+                    transparent 6px 14px);
+        }
+
+        .side-rail--left .side-rail__line--sub {
+            left: 0.35rem;
+        }
+
+        .side-rail--right .side-rail__line--sub {
+            right: 0.35rem;
+        }
+
+        .dark .side-rail__line {
+            background: linear-gradient(to bottom,
+                    rgba(96, 165, 250, 0.08) 0%,
+                    rgba(96, 165, 250, 0.72) 25%,
+                    rgba(59, 130, 246, 0.85) 55%,
+                    rgba(96, 165, 250, 0.65) 85%,
+                    rgba(96, 165, 250, 0.08) 100%);
+        }
+
+        .dark .side-rail__line--sub {
+            background: repeating-linear-gradient(to bottom,
+                    rgba(147, 197, 253, 0.45) 0 6px,
+                    transparent 6px 14px);
+        }
+
+        .side-rail__ticks {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            align-items: center;
+        }
+
+        .side-rail__ticks span {
+            height: 2px;
+            border-radius: 9999px;
+            background: rgba(30, 64, 175, 0.78);
+            width: 12px;
+        }
+
+        .side-rail__ticks span:nth-child(2n) {
+            width: 24px;
+            background: rgba(234, 88, 12, 0.78);
+        }
+
+        .side-rail__ticks span:nth-child(3n) {
+            width: 18px;
+            background: rgba(29, 78, 216, 0.9);
+        }
+
+        .dark .side-rail__ticks span {
+            background: rgba(147, 197, 253, 0.68);
+        }
+
+        .dark .side-rail__ticks span:nth-child(2n) {
+            background: rgba(251, 146, 60, 0.78);
+        }
+
+        .side-rail__diamond {
+            width: 12px;
+            height: 12px;
+            border: 2px solid rgba(30, 64, 175, 0.88);
+            background: rgba(59, 130, 246, 0.28);
+            transform: rotate(45deg);
+            animation: diamondSpin 9s ease-in-out infinite;
+        }
+
+        .dark .side-rail__diamond {
+            border-color: rgba(147, 197, 253, 0.85);
+            background: rgba(59, 130, 246, 0.25);
+        }
+
+        .side-rail__bead {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: #ea580c;
+            box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.24), 0 0 14px rgba(29, 78, 216, 0.35);
+            animation: railBob 6s ease-in-out infinite;
+        }
+
+        .side-rail--right .side-rail__bead {
+            background: #1d4ed8;
+            box-shadow: 0 0 0 5px rgba(29, 78, 216, 0.26), 0 0 14px rgba(234, 88, 12, 0.3);
+            animation-delay: -3s;
+        }
+
+        .dark .side-rail__bead {
+            background: #fb923c;
+            box-shadow: 0 0 0 5px rgba(251, 146, 60, 0.26);
+        }
+
+        .dark .side-rail--right .side-rail__bead {
+            background: #60a5fa;
+            box-shadow: 0 0 0 5px rgba(96, 165, 250, 0.28);
+        }
+
+        .side-rail__bracket {
+            width: 34px;
+            height: 14px;
+            border-left: 2px solid rgba(30, 64, 175, 0.72);
+            border-right: 2px solid rgba(30, 64, 175, 0.72);
+            border-radius: 4px;
+        }
+
+        .dark .side-rail__bracket {
+            border-color: rgba(147, 197, 253, 0.65);
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease;
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hobby-chip {
+            opacity: 0;
+            animation: chipPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .tilt-card {
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        /* 調淡後的暖橘對比光暈 */
+        .tilt-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%),
+                    rgba(246, 178, 107, 0.22),
+                    transparent 72%);
+        }
+
+        .dark .tilt-card::before {
+            background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%),
+                    rgba(246, 178, 107, 0.16),
+                    transparent 72%);
+        }
+
+        .tilt-card:hover::before {
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .hero-enter,
+            .aura-ring,
+            .stroke-draw,
+            .ambient-orb,
+            .side-rail__bead,
+            .side-rail__diamond,
+            .reveal-item,
+            .hobby-chip,
+            .tilt-card {
+                opacity: 1 !important;
+                transform: none !important;
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .side-rail__diamond {
+                transform: rotate(45deg) !important;
+            }
+
+            .stroke-draw {
+                stroke-dashoffset: 0 !important;
+            }
+
+            .tilt-card::before {
+                display: none;
+            }
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+
+            body.custom-cursor-active,
+            body.custom-cursor-active a,
+            body.custom-cursor-active button {
+                cursor: none !important;
+            }
+        }
+
+        .cursor-dot,
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 9999px;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease,
+                background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .cursor-dot {
+            width: 7px;
+            height: 7px;
+            background-color: rgba(234, 88, 12, 0.78);
+        }
+
+        .cursor-ring {
+            width: 30px;
+            height: 30px;
+            border: 1.5px solid rgba(234, 88, 12, 0.45);
+        }
+
+        .cursor-ring.is-hover {
+            width: 44px;
+            height: 44px;
+            background-color: rgba(255, 179, 128, 0.10);
+            border-color: rgba(234, 88, 12, 0.68);
+        }
+
+        .cursor-dot.is-visible,
+        .cursor-ring.is-visible {
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce),
+        (hover: none),
+        (pointer: coarse) {
+
+            .cursor-dot,
+            .cursor-ring {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="text-zinc-800 dark:text-zinc-100 antialiased selection:bg-[#D2E9FF]/40 selection:text-zinc-900 dark:selection:bg-[#D2E9FF]/30 dark:selection:text-white transition-colors duration-300 min-h-screen">
+
+    <!-- 背景緩動光球（加深邊緣裝飾色） -->
+    <div class="ambient-orb w-80 h-80 -left-24 top-32 bg-[#3B82F6]/25 dark:bg-[#2563EB]/20"></div>
+    <div class="ambient-orb w-96 h-96 -right-28 bottom-20 bg-[#1D4ED8]/20 dark:bg-[#3B82F6]/15"
+        style="animation-delay: -5s;">
+    </div>
+
+    <!-- 左側加深裝飾 -->
+    <aside aria-hidden="true" class="side-rail side-rail--left">
+        <div class="side-rail__bracket"></div>
+        <div id="leftRailBead" class="side-rail__bead"></div>
+        <div class="side-rail__track">
+            <div class="side-rail__line--sub"></div>
+            <div class="side-rail__line"></div>
+        </div>
+        <div class="side-rail__diamond"></div>
+        <div class="side-rail__ticks">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </aside>
+
+    <!-- 右側加深裝飾 -->
+    <aside aria-hidden="true" class="side-rail side-rail--right">
+        <div class="side-rail__ticks">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="side-rail__diamond" style="animation-delay: -4s;"></div>
+        <div class="side-rail__track">
+            <div class="side-rail__line"></div>
+            <div class="side-rail__line--sub"></div>
+        </div>
+        <div id="rightRailBead" class="side-rail__bead"></div>
+        <div class="side-rail__bracket"></div>
+    </aside>
+
+    <!-- 頂部導覽列 -->
+    <header
+        class="sticky top-0 z-40 backdrop-blur-md bg-white/75 dark:bg-zinc-900/75 border-b border-[#ACD6FF]/40 dark:border-zinc-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top"
+                class="flex items-center gap-2.5 font-bold text-lg tracking-tight shrink-0 text-zinc-900 dark:text-white">
+                <span
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#93C5FD] to-[#2563EB] text-white flex items-center justify-center shadow-sm transition-transform duration-300 hover:rotate-6">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    </svg>
+                </span>
+                <span>自我介紹</span>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-5 text-sm text-slate-600 dark:text-slate-300">
+                <a href="#about"
+                    class="hidden sm:inline hover:text-slate-950 dark:hover:text-white transition-colors">關於我</a>
+                <button id="themeToggleBtn" type="button" aria-label="切換深淺色主題"
+                    class="p-2 rounded-xl border border-[#ACD6FF]/60 dark:border-zinc-700 bg-white/85 dark:bg-zinc-800/80 text-zinc-700 dark:text-[#ACD6FF] hover:bg-[#ACD6FF]/20 dark:hover:bg-zinc-700 transition-colors cursor-pointer">
+                    <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="h-[2px] w-full bg-transparent">
+            <div id="scrollProgress"
+                class="h-full w-0 bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#EA580C] transition-[width] duration-75">
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+        <!-- Hero 區塊 -->
+        <section class="relative py-16 sm:py-24">
+            <div id="heroGlow"
+                class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[54rem] h-[26rem] rounded-full blur-2xl dark:opacity-15 transition-opacity duration-300 will-change-transform"
+                style="background: radial-gradient(ellipse at center, #ffffff 0%, #ffffff 35%, #D2E9FF 100%);">
+            </div>
+
+            <div class="aura-ring w-72 h-72 sm:w-96 sm:h-96"></div>
+            <div class="aura-ring w-52 h-52 sm:w-72 sm:h-72" style="animation-delay: -2.4s;"></div>
+
+            <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+                <h1 class="hero-enter text-4xl sm:text-6xl font-black tracking-tight leading-tight text-slate-900 dark:text-slate-100"
+                    style="animation-delay: 110ms;">
+                    <span class="relative inline-block px-2">
+                        <span class="relative z-10">潘侑欣</span>
+                        <svg class="absolute -bottom-2 left-0 w-full h-3.5 text-[#2563EB] dark:text-[#60A5FA]"
+                            viewBox="0 0 240 16" fill="none" preserveAspectRatio="none">
+                            <path class="stroke-draw" d="M4 12C62 4 176 3 236 11" stroke="currentColor" stroke-width="4"
+                                stroke-linecap="round" />
+                        </svg>
+                    </span>
+                </h1>
+
+                <!-- <p class="hero-enter text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed"
+                    style="animation-delay: 210ms;">
+                    熱愛把抽象的想法轉化為直覺、有溫度的網頁與互動體驗。目前專注於前端開發、人機介面設計與跨領域協作，期待在老師的指導下持續把基礎打得更穩。
+                </p> -->
+            </div>
+        </section>
+
+        <!-- 關於我 -->
+        <section id="about" class="pt-4 pb-12 sm:pt-8 sm:pb-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-8 reveal-item">
+                    <p
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-[#93C5FD] mb-2">
+                        <span class="w-2 h-2 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]"></span>
+                        About Me
+                    </p>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">關於我</h2>
+                </div>
+
+                <div class="flex flex-col gap-6">
+                    <div class="tilt-card reveal-item p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-zinc-900/75 backdrop-blur-sm border border-[#93C5FD]/80 dark:border-zinc-800 shadow-card space-y-4"
+                        style="--reveal-delay: 80ms;">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white">說明</h3>
+                        <p class="text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                            其實只是個還在摸索的喜歡甚麼，可能對軟體會更感興趣，而會想加入這裡，一方面是想學更多關於程式的東西，另一方面也是覺得與其在家待著，把時間過得充實一點也不錯。
+                        </p>
+                    </div>
+
+                    <div class="tilt-card reveal-item p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-zinc-900/75 backdrop-blur-sm border border-[#93C5FD]/80 dark:border-zinc-800 shadow-card"
+                        style="--reveal-delay: 180ms;">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-4">興趣與日常</h3>
+                        <div id="hobbiesContainer" class="flex flex-wrap gap-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer
+        class="relative z-10 border-t border-[#93C5FD]/60 dark:border-zinc-800 bg-white/45 dark:bg-zinc-900/40 backdrop-blur-sm py-8 text-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span>© <span id="yearSpan"></span> 潘侑欣. 保留所有權利。</span>
+            <span>以 HTML、Tailwind CSS 與原生 JavaScript 打造</span>
+        </div>
+    </footer>
+
+    <div id="cursorDot" class="cursor-dot"></div>
+    <div id="cursorRing" class="cursor-ring"></div>
+
+    <script>
+        const THEME_KEY = 'student_portfolio_theme';
+        const HOBBIES = ['打羽球', '玩電腦遊戲', '看小說', '聽音樂'];
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderHobbies() {
+            const wrap = document.getElementById('hobbiesContainer');
+            wrap.innerHTML = HOBBIES
+                .map((h, i) => `
+          <span class="hobby-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm bg-[#ACD6FF]/25 hover:bg-[#93C5FD]/45 dark:bg-[#2563EB]/20 dark:hover:bg-[#2563EB]/35 border border-[#60A5FA]/50 dark:border-[#60A5FA]/40 text-zinc-800 dark:text-zinc-100 transition-colors"
+                style="animation-delay: ${260 + i * 70}ms;">
+            ${escapeHtml(h)}
+          </span>
+        `)
+                .join('');
+        }
+
+        function initScrollReveal() {
+            const items = document.querySelectorAll('.reveal-item');
+            if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+                items.forEach((el) => el.classList.add('is-visible'));
+                return;
+            }
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+            );
+            items.forEach((el) => observer.observe(el));
+        }
+
+        function initScrollEffects() {
+            const glow = document.getElementById('heroGlow');
+            const progress = document.getElementById('scrollProgress');
+            const leftBead = document.getElementById('leftRailBead');
+            const rightBead = document.getElementById('rightRailBead');
+            let ticking = false;
+
+            const update = () => {
+                const scrollY = window.scrollY || window.pageYOffset;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+                if (progress) progress.style.width = `${ratio * 100}%`;
+                if (glow && !prefersReducedMotion) {
+                    glow.style.transform = `translate3d(-50%, ${Math.min(scrollY * 0.22, 90)}px, 0)`;
+                }
+                if (!prefersReducedMotion) {
+                    if (leftBead) leftBead.style.transform = `translateY(${ratio * 120}px)`;
+                    if (rightBead) rightBead.style.transform = `translateY(${-ratio * 120}px)`;
+                }
+                ticking = false;
+            };
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(update);
+                    ticking = true;
+                }
+            }, { passive: true });
+            update();
+        }
+
+        function initCardTilt() {
+            if (prefersReducedMotion) return;
+            document.querySelectorAll('.tilt-card').forEach((card) => {
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rx = ((y / rect.height) - 0.5) * -5;
+                    const ry = ((x / rect.width) - 0.5) * 6;
+                    card.style.setProperty('--mx', `${x}px`);
+                    card.style.setProperty('--my', `${y}px`);
+                    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+                });
+                card.addEventListener('pointerleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        function applyTheme(dark) {
+            document.documentElement.classList.toggle('dark', dark);
+            document.getElementById('sunIcon').classList.toggle('hidden', !dark);
+            document.getElementById('moonIcon').classList.toggle('hidden', dark);
+            localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem(THEME_KEY);
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(saved ? saved === 'dark' : prefersDark);
+        }
+
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            applyTheme(!document.documentElement.classList.contains('dark'));
+        });
+
+        document.getElementById('yearSpan').textContent = new Date().getFullYear();
+        initTheme();
+        renderHobbies();
+        initScrollReveal();
+        initScrollEffects();
+        initCardTilt();
+
+        function initCustomCursor() {
+            const isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            if (prefersReducedMotion || !isFinePointer) return;
+
+            const dot = document.getElementById('cursorDot');
+            const ring = document.getElementById('cursorRing');
+            if (!dot || !ring) return;
+
+            document.body.classList.add('custom-cursor-active');
+
+            let mouseX = -100;
+            let mouseY = -100;
+            let ringX = -100;
+            let ringY = -100;
+
+            window.addEventListener('pointermove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                dot.style.left = `${mouseX}px`;
+                dot.style.top = `${mouseY}px`;
+                dot.classList.add('is-visible');
+                ring.classList.add('is-visible');
+            });
+
+            document.addEventListener('mouseleave', () => {
+                dot.classList.remove('is-visible');
+                ring.classList.remove('is-visible');
+            });
+
+            document.querySelectorAll('a, button, .tilt-card').forEach((el) => {
+                el.addEventListener('pointerenter', () => ring.classList.add('is-hover'));
+                el.addEventListener('pointerleave', () => ring.classList.remove('is-hover'));
+            });
+
+            const animate = () => {
+                ringX += (mouseX - ringX) * 0.16;
+                ringY += (mouseY - ringY) * 0.16;
+                ring.style.left = `${ringX}px`;
+                ring.style.top = `${ringY}px`;
+                requestAnimationFrame(animate);
+            };
+            animate();
+        }
+
+        initCustomCursor();
+    </script>
+</body>
+
+</html>
