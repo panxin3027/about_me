@@ -637,6 +637,8 @@
                     class="hidden sm:inline hover:text-slate-950 dark:hover:text-white transition-colors">關於我</a>
                 <a href="#experience"
                     class="hidden sm:inline hover:text-slate-950 dark:hover:text-white transition-colors">經歷</a>
+                <a href="#motivation"
+                    class="hidden sm:inline hover:text-slate-950 dark:hover:text-white transition-colors">為什麼想來</a>
                 <button id="themeToggleBtn" type="button" aria-label="切換深淺色主題"
                     class="p-2 rounded-xl border border-[#ACD6FF]/60 dark:border-zinc-700 bg-white/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-[#ACD6FF] hover:bg-[#ACD6FF]/20 dark:hover:bg-zinc-700 transition-colors cursor-pointer">
                     <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2"
@@ -697,24 +699,16 @@
                     <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">關於我</h2>
                 </div>
 
-                <div class="flex flex-col gap-6">
-                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl space-y-3" style="--reveal-delay: 80ms;">
-                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">為什麼想來</h3>
-                        <p class="text-base sm:text-lg text-zinc-700 dark:text-zinc-200 leading-relaxed">
-                            其實只是個還在摸索的喜歡甚麼，可能對軟體會更感興趣，而會想加入這裡，一方面是想學更多關於程式的東西，另一方面也是覺得與其在家待著，把時間過得充實一點也不錯。
-                        </p>
-                    </div>
-
-                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 180ms;">
-                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">接觸過的語言</h3>
-                        <div id="languagesContainer" class="flex flex-wrap gap-3"></div>
-                    </div>
+                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl"
+                    style="--reveal-delay: 80ms;">
+                    <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">接觸過的語言</h3>
+                    <div id="languagesContainer" class="flex flex-wrap gap-3"></div>
                 </div>
             </div>
         </section>
 
         <!-- 經歷 -->
-        <section id="experience" class="pt-4 pb-16 sm:pt-8 sm:pb-24">
+        <section id="experience" class="pt-4 pb-10 sm:pt-8 sm:pb-14">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl mb-8 reveal-item">
                     <p
@@ -725,8 +719,22 @@
                     <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">經歷</h2>
                 </div>
 
-                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 100ms;">
+                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl"
+                    style="--reveal-delay: 100ms;">
                     <div id="timelineContainer" class="timeline space-y-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 為什麼想來 -->
+        <section id="motivation" class="pt-4 pb-16 sm:pt-8 sm:pb-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl space-y-3"
+                    style="--reveal-delay: 120ms;">
+                    <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">為什麼想來</h3>
+                    <p class="text-base sm:text-lg text-zinc-700 dark:text-zinc-200 leading-relaxed">
+                        其實只是個還在摸索的喜歡甚麼，可能對軟體會更感興趣，而會想加入這裡，一方面是想學更多關於程式的東西，另一方面也是覺得與其在家待著，把時間過得充實一點也不錯。
+                    </p>
                 </div>
             </div>
         </section>
@@ -734,8 +742,8 @@
 
     <!-- 圖片放大燈箱 -->
     <div id="lightbox"
-        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog"
-        aria-modal="true">
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+        role="dialog" aria-modal="true">
         <button id="lightboxClose" type="button"
             class="absolute top-5 right-5 px-4 py-2 rounded-xl bg-white/90 text-slate-900 text-sm font-bold hover:bg-white cursor-pointer">
             關閉
