@@ -638,7 +638,7 @@
                 <a href="#experience"
                     class="hidden sm:inline hover:text-slate-950 dark:hover:text-white transition-colors">經歷</a>
                 <a href="#motivation"
-                    class="hidden sm:inline hover:text-slate-950 dark:hover:text-white transition-colors">為什麼想來</a>
+                    class="hidden sm:inline hover:text-slate-950 dark:hover:text-white transition-colors">出發點</a>
                 <button id="themeToggleBtn" type="button" aria-label="切換深淺色主題"
                     class="p-2 rounded-xl border border-[#ACD6FF]/60 dark:border-zinc-700 bg-white/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-[#ACD6FF] hover:bg-[#ACD6FF]/20 dark:hover:bg-zinc-700 transition-colors cursor-pointer">
                     <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2"
@@ -662,62 +662,65 @@
     </header>
 
     <main id="top" class="relative z-10">
-        <!-- Hero 區塊 -->
-        <section class="relative py-16 sm:py-24">
+        <!-- 首排：名字在左、關於我在右（桌機同排，手機堆疊） -->
+        <section id="about" class="relative py-14 sm:py-20">
             <div id="heroGlow"
                 class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[54rem] h-[26rem] rounded-full blur-2xl dark:opacity-15 transition-opacity duration-300 will-change-transform"
                 style="background: radial-gradient(ellipse at center, #ffffff 0%, #ffffff 35%, #D2E9FF 100%);">
             </div>
 
-            <div class="aura-ring w-72 h-72 sm:w-96 sm:h-96"></div>
-            <div class="aura-ring w-52 h-52 sm:w-72 sm:h-72" style="animation-delay: -2.4s;"></div>
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <!-- 左側：名字與學號 -->
+                    <div class="relative lg:col-span-5 flex items-center justify-center lg:justify-start py-6 sm:py-10">
+                        <div class="aura-ring w-72 h-72 sm:w-80 sm:h-80"></div>
+                        <div class="aura-ring w-52 h-52 sm:w-60 sm:h-60" style="animation-delay: -2.4s;"></div>
 
-            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <div class="hero-enter flex flex-col sm:flex-row items-center sm:items-end justify-center gap-2 sm:gap-4"
-                    style="animation-delay: 110ms;">
-
-                    <div class="relative inline-flex items-end gap-2 sm:gap-3">
-                        <h1 class="text-5xl sm:text-7xl font-black tracking-tight leading-tight text-slate-900 dark:text-slate-100">
-                            <span class="relative inline-block px-2">
-                                <span class="relative z-10">潘侑欣</span>
-                                <svg class="absolute -bottom-2 left-0 w-full h-3.5 text-[#2563EB] dark:text-[#60A5FA]"
-                                    viewBox="0 0 240 16" fill="none" preserveAspectRatio="none">
-                                    <path class="stroke-draw" d="M4 12C62 4 176 3 236 11" stroke="currentColor" stroke-width="4"
-                                        stroke-linecap="round" />
-                                </svg>
-                            </span>
-                        </h1>
-                        <span class="text-xs sm:text-base font-semibold tracking-wider text-blue-700/85 dark:text-[#93C5FD]/90 pb-1">
-                            C114118103
-                        </span>
+                        <div class="relative hero-enter flex flex-col sm:flex-row items-center sm:items-end justify-center lg:justify-start gap-2 sm:gap-3"
+                            style="animation-delay: 110ms;">
+                            <div class="relative inline-flex items-end gap-2 sm:gap-3">
+                                <h1
+                                    class="text-5xl sm:text-7xl font-black tracking-tight leading-tight text-slate-900 dark:text-slate-100">
+                                    <span class="relative inline-block px-2">
+                                        <span class="relative z-10">潘侑欣</span>
+                                        <svg class="absolute -bottom-2 left-0 w-full h-3.5 text-[#2563EB] dark:text-[#60A5FA]"
+                                            viewBox="0 0 240 16" fill="none" preserveAspectRatio="none">
+                                            <path class="stroke-draw" d="M4 12C62 4 176 3 236 11" stroke="currentColor"
+                                                stroke-width="4" stroke-linecap="round" />
+                                        </svg>
+                                    </span>
+                                </h1>
+                                <span
+                                    class="text-xs sm:text-base font-semibold tracking-wider text-blue-700/85 dark:text-[#93C5FD]/90 pb-1">
+                                    C114118103
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- 關於我 -->
-        <section id="about" class="pt-4 pb-10 sm:pt-8 sm:pb-14">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-2xl mb-8 reveal-item">
-                    <p
-                        class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-blue-700 dark:text-[#93C5FD] mb-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]"></span>
-                        About Me
-                    </p>
-                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">關於我</h2>
-                </div>
-                <div class="flex flex-col gap-6">
-                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl"
-                        style="--reveal-delay: 160ms;">
-                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">興趣與日常</h3>
-                        <div id="hobbiesContainer" class="flex flex-wrap gap-3"></div>
+                    <!-- 右側：關於我 -->
+                    <div class="lg:col-span-7">
+                        <div class="max-w-2xl mb-6 reveal-item">
+                            <p
+                                class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-blue-700 dark:text-[#93C5FD] mb-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]"></span>
+                                About Me
+                            </p>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">關於我</h2>
+                        </div>
+
+                        <div class="flex flex-col gap-5">
+                            <div class="tilt-card reveal-item p-6 sm:p-8 rounded-3xl" style="--reveal-delay: 160ms;">
+                                <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">興趣與日常</h3>
+                                <div id="hobbiesContainer" class="flex flex-wrap gap-3"></div>
+                            </div>
+
+                            <div class="tilt-card reveal-item p-6 sm:p-8 rounded-3xl" style="--reveal-delay: 80ms;">
+                                <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">接觸過的語言</h3>
+                                <div id="languagesContainer" class="flex flex-wrap gap-3"></div>
+                            </div>
+                        </div>
                     </div>
-                    
-                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl"
-                        style="--reveal-delay: 80ms;">
-                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">接觸過的語言</h3>
-                        <div id="languagesContainer" class="flex flex-wrap gap-3"></div>
-                    </div>                    
                 </div>
             </div>
         </section>
@@ -734,18 +737,16 @@
                     <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">經歷</h2>
                 </div>
 
-                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl"
-                    style="--reveal-delay: 100ms;">
+                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 100ms;">
                     <div id="timelineContainer" class="timeline space-y-10"></div>
                 </div>
             </div>
         </section>
 
-        <!-- 為什麼想來 -->
+        <!-- 出發點 -->
         <section id="motivation" class="pt-4 pb-16 sm:pt-8 sm:pb-24">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl space-y-3"
-                    style="--reveal-delay: 120ms;">
+                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl space-y-3" style="--reveal-delay: 120ms;">
                     <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">出發點</h3>
                     <p class="text-base sm:text-lg text-zinc-700 dark:text-zinc-200 leading-relaxed">
                         因為還在摸索的自己到底喜歡甚麼，可能對軟體會更感興趣，想加入這裡學更多關於這方面的東西，另一方面也是覺得與其在家待著，把時間過得充實一點也不錯。
@@ -757,8 +758,8 @@
 
     <!-- 圖片放大燈箱 -->
     <div id="lightbox"
-        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
-        role="dialog" aria-modal="true">
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog"
+        aria-modal="true">
         <button id="lightboxClose" type="button"
             class="absolute top-5 right-5 px-4 py-2 rounded-xl bg-white/90 text-slate-900 text-sm font-bold hover:bg-white cursor-pointer">
             關閉
