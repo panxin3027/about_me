@@ -672,18 +672,27 @@
             <div class="aura-ring w-72 h-72 sm:w-96 sm:h-96"></div>
             <div class="aura-ring w-52 h-52 sm:w-72 sm:h-72" style="animation-delay: -2.4s;"></div>
 
-            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-                <h1 class="hero-enter text-5xl sm:text-7xl font-black tracking-tight leading-tight text-slate-900 dark:text-slate-100"
+            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="hero-enter flex flex-col sm:flex-row items-center sm:items-end justify-center gap-2 sm:gap-4"
                     style="animation-delay: 110ms;">
-                    <span class="relative inline-block px-2">
-                        <span class="relative z-10">潘侑欣</span>
-                        <svg class="absolute -bottom-2 left-0 w-full h-3.5 text-[#2563EB] dark:text-[#60A5FA]"
-                            viewBox="0 0 240 16" fill="none" preserveAspectRatio="none">
-                            <path class="stroke-draw" d="M4 12C62 4 176 3 236 11" stroke="currentColor" stroke-width="4"
-                                stroke-linecap="round" />
-                        </svg>
-                    </span>
-                </h1>
+                    <div class="relative inline-flex items-end gap-2 sm:gap-3">
+                        <h1
+                            class="text-5xl sm:text-7xl font-black tracking-tight leading-tight text-slate-900 dark:text-slate-100">
+                            <span class="relative inline-block px-2">
+                                <span class="relative z-10">潘侑欣</span>
+                                <svg class="absolute -bottom-2 left-0 w-full h-3.5 text-[#2563EB] dark:text-[#60A5FA]"
+                                    viewBox="0 0 240 16" fill="none" preserveAspectRatio="none">
+                                    <path class="stroke-draw" d="M4 12C62 4 176 3 236 11" stroke="currentColor"
+                                        stroke-width="4" stroke-linecap="round" />
+                                </svg>
+                            </span>
+                        </h1>
+                        <span
+                            class="text-xs sm:text-base font-semibold tracking-wider text-blue-700/85 dark:text-[#93C5FD]/90 pb-1">
+                            C114118103
+                        </span>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -699,10 +708,16 @@
                     <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">關於我</h2>
                 </div>
 
-                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl"
-                    style="--reveal-delay: 80ms;">
-                    <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">接觸過的語言</h3>
-                    <div id="languagesContainer" class="flex flex-wrap gap-3"></div>
+                <div class="flex flex-col gap-6">
+                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 160ms;">
+                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">興趣與日常</h3>
+                        <div id="hobbiesContainer" class="flex flex-wrap gap-3"></div>
+                    </div>
+
+                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 80ms;">
+                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">接觸過的語言</h3>
+                        <div id="languagesContainer" class="flex flex-wrap gap-3"></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -719,8 +734,7 @@
                     <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">經歷</h2>
                 </div>
 
-                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl"
-                    style="--reveal-delay: 100ms;">
+                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 100ms;">
                     <div id="timelineContainer" class="timeline space-y-10"></div>
                 </div>
             </div>
@@ -729,11 +743,10 @@
         <!-- 為什麼想來 -->
         <section id="motivation" class="pt-4 pb-16 sm:pt-8 sm:pb-24">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl space-y-3"
-                    style="--reveal-delay: 120ms;">
+                <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl space-y-3" style="--reveal-delay: 120ms;">
                     <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">為什麼想來</h3>
                     <p class="text-base sm:text-lg text-zinc-700 dark:text-zinc-200 leading-relaxed">
-                        其實只是個還在摸索的喜歡甚麼，可能對軟體會更感興趣，而會想加入這裡，一方面是想學更多關於程式的東西，另一方面也是覺得與其在家待著，把時間過得充實一點也不錯。
+                        其實只是個還在摸索的喜歡甚麼，可能對軟體會更感興趣，而想加入這裡一方面是想學更多關於程式的東西，另一方面也是覺得與其在家待著，把時間過得充實一點也不錯。
                     </p>
                 </div>
             </div>
@@ -742,8 +755,8 @@
 
     <!-- 圖片放大燈箱 -->
     <div id="lightbox"
-        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
-        role="dialog" aria-modal="true">
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog"
+        aria-modal="true">
         <button id="lightboxClose" type="button"
             class="absolute top-5 right-5 px-4 py-2 rounded-xl bg-white/90 text-slate-900 text-sm font-bold hover:bg-white cursor-pointer">
             關閉
@@ -770,6 +783,7 @@
             { name: 'Java', dot: '#ea580c' },
             { name: 'SQL 語法', dot: '#0284c7' }
         ];
+        const HOBBIES = ['打羽球', '玩電腦遊戲', '看小說', '聽音樂'];
         const EXPERIENCES = [
             {
                 period: '高中時期',
@@ -806,6 +820,19 @@
                 style="animation-delay: ${220 + i * 70}ms;">
             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${escapeHtml(lang.dot)};"></span>
             ${escapeHtml(lang.name)}
+          </span>
+        `)
+                .join('');
+        }
+
+        function renderHobbies() {
+            const wrap = document.getElementById('hobbiesContainer');
+            if (!wrap) return;
+            wrap.innerHTML = HOBBIES
+                .map((h, i) => `
+          <span class="lang-chip px-4 py-2 rounded-full text-sm sm:text-base bg-[#ACD6FF]/30 hover:bg-[#93C5FD]/50 dark:bg-[#2563EB]/25 dark:hover:bg-[#2563EB]/40 border border-[#60A5FA]/40 dark:border-[#60A5FA]/35 text-zinc-800 dark:text-zinc-100 transition-colors"
+                style="animation-delay: ${260 + i * 70}ms;">
+            ${escapeHtml(h)}
           </span>
         `)
                 .join('');
@@ -970,6 +997,7 @@
         document.getElementById('yearSpan').textContent = new Date().getFullYear();
         initTheme();
         renderLanguages();
+        renderHobbies();
         renderTimeline();
         initLightbox();
         initScrollReveal();
