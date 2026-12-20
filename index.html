@@ -374,12 +374,11 @@
             box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.16);
         }
 
-        /* 縮小後的經歷照片區（仍支援點擊放大看細節） */
+        /* 保留原圖尺寸（僅在超出容器寬度時等比收合，不強制縮小或裁切） */
         .photo-slot {
             width: 100%;
             max-width: 18rem;
             min-height: 10rem;
-            max-height: 13.5rem;
             margin-left: auto;
             border-radius: 1rem;
             border: 1px dashed rgba(59, 130, 246, 0.35);
@@ -407,9 +406,14 @@
         }
 
         .photo-slot.has-image {
+            width: auto;
+            max-width: 100%;
+            min-height: 0;
+            margin-left: 0;
             border: 1px solid rgba(147, 197, 253, 0.45);
             background: rgba(255, 255, 255, 0.6);
             padding: 0.25rem;
+            overflow: visible;
         }
 
         .dark .photo-slot.has-image {
@@ -417,19 +421,20 @@
             background: rgba(15, 23, 42, 0.5);
         }
 
-        .photo-slot img {
-            width: 100%;
-            height: 100%;
-            max-height: 12.75rem;
-            object-fit: contain;
+        .photo-slot.has-image img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: none;
+            object-fit: initial;
             border-radius: 0.75rem;
             display: block;
             cursor: zoom-in;
             transition: transform 0.25s ease;
         }
 
-        .photo-slot img:hover {
-            transform: scale(1.03);
+        .photo-slot.has-image img:hover {
+            transform: scale(1.015);
         }
 
         .reveal-item {
@@ -675,6 +680,7 @@
             <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <div class="hero-enter flex flex-col sm:flex-row items-center sm:items-end justify-center gap-2 sm:gap-4"
                     style="animation-delay: 110ms;">
+
                     <div class="relative inline-flex items-end gap-2 sm:gap-3">
                         <h1
                             class="text-5xl sm:text-7xl font-black tracking-tight leading-tight text-slate-900 dark:text-slate-100">
@@ -709,14 +715,14 @@
                 </div>
 
                 <div class="flex flex-col gap-6">
-                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 160ms;">
-                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">興趣與日常</h3>
-                        <div id="hobbiesContainer" class="flex flex-wrap gap-3"></div>
-                    </div>
-
                     <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 80ms;">
                         <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">接觸過的語言</h3>
                         <div id="languagesContainer" class="flex flex-wrap gap-3"></div>
+                    </div>
+
+                    <div class="tilt-card reveal-item p-6 sm:p-9 rounded-3xl" style="--reveal-delay: 160ms;">
+                        <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-4">興趣與日常</h3>
+                        <div id="hobbiesContainer" class="flex flex-wrap gap-3"></div>
                     </div>
                 </div>
             </div>
@@ -855,8 +861,8 @@
                            </div>`;
 
                     return `
-                      <div class="timeline-item grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
-                        <div class="lg:col-span-8">
+                      <div class="timeline-item flex flex-col gap-5">
+                        <div>
                           <span class="inline-block text-sm font-bold tracking-wider text-blue-700 dark:text-[#93C5FD] bg-[#ACD6FF]/35 dark:bg-[#2563EB]/25 px-3 py-1 rounded-full mb-2">
                             ${escapeHtml(item.period)}
                           </span>
@@ -867,7 +873,7 @@
                             ${escapeHtml(item.desc)}
                           </p>
                         </div>
-                        <div class="lg:col-span-4">
+                        <div>
                           ${photoBlock}
                         </div>
                       </div>
